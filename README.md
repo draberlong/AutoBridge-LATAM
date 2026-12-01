@@ -32,7 +32,7 @@ Si **AutoBridge LATAM** funcionó en tu coche, dale una estrella (⭐) a este re
 ## Capturas de pantalla
 
 <p align="center">
-  <img src="docs/screenshots/android-auto-starting.webp" alt="Android Auto iniciando en la pantalla de un Geely Emgrand 2026" width="480" />
+  <img src="docs/screenshots/android-auto-starting" alt="Android Auto iniciando en la pantalla de un Geely Emgrand 2026" width="480" />
 </p>
 <p align="center"><sub>Geely Emgrand 2026 (pantalla panorámica).</sub></p>
 <p align="center">
@@ -114,6 +114,7 @@ Antes de distribuir esta edición se realizó una auditoría de seguridad sobre 
 | **Validación TLS permisiva** (`AaIdentity.kt`) | Aceptaba certificados sin verificar en el handshake de Android Auto, abriendo la puerta a suplantación (*man-in-the-middle*) en red local. | Se implementó validación **fail-closed** anclada a la CA de Android Auto y se restringió el puente estrictamente a `127.0.0.1` (*loopback*). |
 | **Volcado de bytes crudos en logs** (`DiagnosticLogger.kt`) | Guardaba payloads completos de la sesión en hexadecimal/ASCII y permitía exportarlos, pudiendo exponer datos sensibles. | Se desactivó el volcado de payloads en compilaciones `release`; ahora solo se registran metadatos seguros (estados, errores y eventos) y la exportación requiere acción explícita en modo `debug`. |
 
+> **Estado de remediación:** ✅ **Resuelto en `v1.4.0-latam`.** Ambos hallazgos (validación TLS *fail-closed* + restricción a `127.0.0.1` y sanitización de logs en `release`) fueron corregidos antes de la publicación.
 ---
 
 ## Limitaciones conocidas
