@@ -105,6 +105,7 @@ Al conectar Android Auto, algunos estéreos dejan en pausa o silenciada la fuent
 - **Se queda trabado en «Iniciando…»:** ve a *Ajustes → Aplicaciones → Android Auto → Forzar detención* y vuelve a iniciar el servidor.
 - **Se abre la app original de QDLink en vez de AutoBridge:** ve a *Ajustes → Aplicaciones → QDLink → Abrir de forma predeterminada*, borra los valores predeterminados, vuelve a conectar el USB y elige **AutoBridge LATAM → Siempre**.
 - **No encuentra tu coche (inalámbrico):** confirma que la pantalla del auto esté abierta en la sección de *phone-link* y que el Wi-Fi del celular esté encendido.
+
 # Seguridad y privacidad (Endurecimiento LATAM)
 
 Antes de distribuir esta edición se realizó una auditoría de seguridad sobre el código base y se corrigieron dos riesgos importantes:
@@ -116,6 +117,7 @@ Antes de distribuir esta edición se realizó una auditoría de seguridad sobre 
 
 > **Estado de remediación:** ✅ **Resuelto en `v1.4.0-latam`.** Ambos hallazgos (validación TLS *fail-closed* + restricción a `127.0.0.1` y sanitización de logs en `release`) fueron corregidos antes de la publicación.
 ---
+#####
 
 ## Limitaciones conocidas
 
