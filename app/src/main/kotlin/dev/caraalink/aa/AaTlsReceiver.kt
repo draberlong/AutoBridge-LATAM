@@ -64,7 +64,16 @@ class AaTlsReceiver(
         val handshakeTimeoutMs: Int = 15_000,
         /** Cap on how much payload gets hex-dumped into the log file. */
         val maxLoggedPayloadBytes: Int = 64 * 1024,
-    )
+    ) {
+        init {
+            val address = runCatching { java.net.InetAddress.getByName(host) }.getOrElse {
+                throw IllegalArgumentException("AA socket host must be a valid address: $host", it)
+            }
+            require(address.isLoopbackAddress) {
+                "Android Auto local connection must remain loopback-only; got host=$host"
+            }
+        }
+    }
 
     companion object {
         private const val TAG = "AaTlsReceiver"

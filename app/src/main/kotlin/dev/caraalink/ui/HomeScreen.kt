@@ -258,7 +258,7 @@ fun SendLogsLink() {
     Spacer(Modifier.height(4.dp))
     DashLink(stringResource(R.string.home_send_logs)) {
         scope.launch {
-            runCatching { withContext(Dispatchers.IO) { DiagnosticLogger(context, "app").shareAllLogsIntent() } }
+            runCatching { withContext(Dispatchers.IO) { DiagnosticLogger(context, "app").shareAllLogsIntent(userInitiated = true) } }
                 .onSuccess { context.startActivity(Intent.createChooser(it, null)) }
                 .onFailure { Toast.makeText(context, it.toString(), Toast.LENGTH_LONG).show() }
         }

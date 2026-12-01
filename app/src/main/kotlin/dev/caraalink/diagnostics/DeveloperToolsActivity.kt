@@ -152,7 +152,7 @@ class DeveloperToolsActivity : Activity() {
         Toast.makeText(this, "Sharing ${file.name}", Toast.LENGTH_SHORT).show()
         startActivity(
             Intent.createChooser(
-                logger.shareFileIntent(file),
+                logger.shareFileIntent(file, userInitiated = true),
                 "Share AA Bridge logs",
             )
         )
@@ -170,7 +170,7 @@ class DeveloperToolsActivity : Activity() {
             Toast.makeText(this, "No logs yet", Toast.LENGTH_LONG).show()
             return
         }
-        val name = logger.saveToDownloads(file)
+        val name = logger.saveToDownloads(file, userInitiated = true)
         Toast.makeText(
             this,
             if (name != null) "Saved $name to Downloads" else "Save failed",

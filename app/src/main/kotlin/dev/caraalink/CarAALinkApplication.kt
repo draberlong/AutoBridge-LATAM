@@ -67,8 +67,8 @@ class CarAALinkApplication : Application() {
             // the process -- a single small file copy comfortably finishes
             // in that window.
             runCatching {
-                if (dev.caraalink.settings.AppSettings.autoSaveCrashLog(this)) {
-                    logger.saveToDownloads(logger.latestLogFile())
+                if (dev.caraalink.settings.AppSettings.autoSaveCrashLog(this) && dev.caraalink.BuildConfig.DEBUG) {
+                    logger.log("Crash log export suppressed: automatic downloads are disabled outside explicit user action")
                 }
             }
             previous?.uncaughtException(thread, throwable)

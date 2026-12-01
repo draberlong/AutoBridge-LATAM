@@ -32,6 +32,10 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
 
     /** Logs [bytes] as a classic hex+ASCII dump, [direction] e.g. "RX"/"TX". */
     fun logBytes(direction: String, bytes: ByteArray, length: Int) {
+        if (!dev.caraalink.BuildConfig.DEBUG) {
+            log("$direction (payload suppressed in release: $length bytes)")
+            return
+        }
         val hex = StringBuilder()
         val ascii = StringBuilder()
         for (i in 0 until length) {
@@ -45,9 +49,10 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
     fun latestLogFile(): File = flushedCurrentFile(context)
 
     /** Builds a share-sheet [Intent] for the current log file. */
-    fun shareLatestIntent(): Intent = shareFileIntent(latestLogFile())
+    fun shareLatestIntent(userInitiated: Boolean = false): Intent = shareFileIntent(latestLogFile(), userInitiated)
 
-    fun shareFileIntent(file: File): Intent {
+    fun shareFileIntent(file: File, userInitiated: Boolean = false): Intent {
+        requireExportAllowed(userInitiated)
         val uri: Uri = FileProvider.getUriForFile(
             context,
             "${context.packageName}.fileprovider",
@@ -61,7 +66,8 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
     }
 
     /** Zips every log file and builds a share-sheet [Intent], so a tester can send them from any chat app. */
-    fun shareAllLogsIntent(): Intent {
+    fun shareAllLogsIntent(userInitiated: Boolean = false): Intent {
+        requireExportAllowed(userInitiated)
         latestLogFile()
         val dir = File(context.cacheDir, "reports").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
@@ -89,7 +95,8 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
      * lands directly in the Downloads app/folder with nothing further to
      * tap. Returns the saved file's display name, or null on failure.
      */
-    fun saveToDownloads(file: File): String? {
+    fun saveToDownloads(file: File, userInitiated: Boolean = false): String? {
+        if (!userInitiated || !dev.caraalink.BuildConfig.DEBUG) return null
         val name = "AABridge-${file.name}"
         val resolver = context.contentResolver
         val values = android.content.ContentValues().apply {
@@ -101,6 +108,12 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
             resolver.openOutputStream(uri)?.use { out -> file.inputStream().use { it.copyTo(out) } }
             name
         }.getOrNull()
+    }
+
+    private fun requireExportAllowed(userInitiated: Boolean) {
+        if (!userInitiated || !dev.caraalink.BuildConfig.DEBUG) {
+            throw SecurityException("Diagnostic log export requires explicit user consent and is disabled outside debug builds.")
+        }
     }
 
     companion object {
@@ -119,7 +132,7 @@ class DiagnosticLogger(private val context: Context, private val tag: String) {
         private var bytesWritten = 0L
 
         private fun logDir(context: Context): File =
-            File(context.getExternalFilesDir(null), "logs").apply { mkdirs() }
+            File(context.filesDir, "logs").apply { mkdirs() }
 
         private fun currentFile(context: Context): File {
             val existing = currentFileRef

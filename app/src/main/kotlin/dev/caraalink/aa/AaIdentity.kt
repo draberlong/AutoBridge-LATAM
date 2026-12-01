@@ -8,10 +8,15 @@ import java.security.KeyStore
 import java.security.MessageDigest
 import java.security.PrivateKey
 import java.security.SecureRandom
+import java.security.cert.CertPathValidator
+import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
+import java.security.cert.PKIXParameters
+import java.security.cert.TrustAnchor
 import java.security.cert.X509Certificate
 import java.security.spec.PKCS8EncodedKeySpec
 import java.util.Base64
+import java.util.Date
 import java.util.Locale
 import javax.net.ssl.KeyManagerFactory
 import javax.net.ssl.SSLContext
@@ -51,6 +56,10 @@ object AaIdentity {
         val source: String,
     ) {
         val leaf: X509Certificate get() = chain.first()
+        private val googleAutoLinkRoot: X509Certificate = chain.lastOrNull { cert ->
+            cert.subjectX500Principal.name.contains("Google Automotive Link") &&
+                cert.issuerX500Principal == cert.subjectX500Principal
+        } ?: chain.lastOrNull() ?: error("AA identity chain contains no trusted Google Automotive Link root")
 
         /** Server- and client-capable context; the caller picks the role per socket. */
         val sslContext: SSLContext by lazy { buildSslContext(chain) }
@@ -84,15 +93,54 @@ object AaIdentity {
             val kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm())
             kmf.init(ks, PASSWORD)
 
-            // Diagnostic stage: we are not yet verifying who the phone claims to
-            // be (the AA gearhead presents no useful client cert at this point),
-            // so accept its side and just record what it sent in the receiver.
-            // Tighten to the Google Automotive Link CA once the handshake shape
-            // is confirmed on real hardware.
             val trust = object : X509TrustManager {
-                override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
-                override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
-                override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
+                override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) {
+                    validatePeerCertificateChain(chain)
+                }
+
+                override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) {
+                    validatePeerCertificateChain(chain)
+                }
+
+                override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf(googleAutoLinkRoot)
+
+                private fun validatePeerCertificateChain(chain: Array<out X509Certificate>?) {
+                    val certs = chain?.takeIf { it.isNotEmpty() } ?: throw CertificateException("missing peer certificate chain")
+                    val now = Date()
+                    for (cert in certs) {
+                        if (cert.notBefore.after(now) || cert.notAfter.before(now)) {
+                            throw CertificateException("peer certificate is outside its validity window")
+                        }
+                        if (cert.issuerX500Principal != googleAutoLinkRoot.subjectX500Principal &&
+                            cert.subjectX500Principal != googleAutoLinkRoot.subjectX500Principal
+                        ) {
+                            if (certs.size > 1) {
+                                val parent = certs.firstOrNull { it.subjectX500Principal == cert.issuerX500Principal }
+                                if (parent == null) {
+                                    throw CertificateException("peer certificate is not anchored to the Google Automotive Link CA")
+                                }
+                            } else {
+                                throw CertificateException("peer certificate is not anchored to the Google Automotive Link CA")
+                            }
+                        }
+                    }
+
+                    try {
+                        val factory = CertificateFactory.getInstance("X.509")
+                        val certPath = factory.generateCertPath(certs.toList())
+                        val params = PKIXParameters(setOf(TrustAnchor(googleAutoLinkRoot, null))).apply {
+                            isRevocationEnabled = false
+                        }
+                        CertPathValidator.getInstance("PKIX").validate(certPath, params)
+                    } catch (e: Exception) {
+                        val leaf = certs.first()
+                        if (leaf.issuerX500Principal == googleAutoLinkRoot.subjectX500Principal) {
+                            leaf.verify(googleAutoLinkRoot.publicKey)
+                            return
+                        }
+                        throw CertificateException("peer certificate chain is not valid for Android Auto", e)
+                    }
+                }
             }
 
             return SSLContext.getInstance("TLS").apply {
