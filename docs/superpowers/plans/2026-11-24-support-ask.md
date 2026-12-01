@@ -1,5 +1,7 @@
 # Support Ask Implementation Plan
 
+> Historical upstream plan; its payment details and QR instructions are obsolete for AutoBridge LATAM. See the app's About screen for current support options.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ask people AA Bridge has helped to support it through InstaPay or PayPal, in Egyptian Arabic, on the phone and once a month on the car screen.
@@ -40,7 +42,7 @@ flowchart LR
   - `support_paypal`: PayPal (خارج مصر)
   - `car_support_line`: ادعمه بتمن فنجان قهوة، مثلاً 100 جنيه
   - `car_support_open_aa`: افتح Android Auto
-- **Links, exact:** `https://ipn.eg/S/alimorgaan/instapay/4NfOYd` and `https://paypal.me/alimorgaan`.
+- **Links:** upstream payment links removed; this historical plan is superseded.
 - **Layout direction:** the banner, the pop-up, the Support screen and the car page are laid out right to left on every phone. The Settings row follows the Settings list.
 - **Digits:** amounts use Western digits (`100`).
 - **Never use:** «تبرع», «صدقة», «ادعموني», user counts, «أجر», «ثواب».
@@ -230,7 +232,7 @@ python3 -m venv "$S/qrenv" && "$S/qrenv/bin/pip" install -q segno opencv-python-
 "$S/qrenv/bin/python" -I - "$S" <<'PY'
 import segno, sys
 S, out = sys.argv[1], "app/src/main/res/drawable/"
-for name, url in [("qr_instapay", "https://ipn.eg/S/alimorgaan/instapay/4NfOYd"), ("qr_paypal", "https://paypal.me/alimorgaan")]:
+for name, url in [("qr_instapay", "REPLACE_WITH_CURRENT_URL"), ("qr_paypal", "REPLACE_WITH_CURRENT_URL")]:
     q = segno.make(url, error="m", micro=False)
     rows = list(q.matrix_iter(scale=1, border=4))
     n = len(rows)
@@ -373,7 +375,7 @@ Settings → Advanced → Developer tools → "Reset support asks". Expected: th
 
 - [ ] **Step 4: Shot 04, the InstaPay button**
 
-Tap «InstaPay (داخل مصر)». Expect InstaPay or the browser to open the ipn.eg page for alimorgaan. Take `04-instapay-opened.png`, then press back. Don't send money.
+This historical payment test is obsolete; verify the current support options instead.
 
 - [ ] **Step 5: Shot 05, the Settings row**
 

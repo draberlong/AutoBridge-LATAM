@@ -4,17 +4,25 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- The bridge mark from docs/logo.svg, centred in the adaptive-icon safe zone. -->
-    <group
-        android:scaleX="0.45"
-        android:scaleY="0.45"
-        android:translateX="12.6"
-        android:translateY="19.15">
-        <path
-            android:pathData="M32,102 H152 M44,102 Q92,4 140,102 M68,102 V65 M92,102 V53 M116,102 V65"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="12"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
-    </group>
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M18,64 L38,64 L38,79 L68,79 L68,64 L88,64 L88,79 L100,79 L100,87 L8,87 L8,79 L18,79 Z"/>
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M26,58 L46,51 L46,29 L62,29 L62,51 L82,58 L82,64 L26,64 Z"/>
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M18,29 L26,29 L26,51 L16,51 L16,36 Z"/>
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M92,29 L100,29 L100,51 L90,51 L90,36 Z"/>
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M38,19 L70,19 L70,31 L38,31 Z"/>
+    <path
+        android:fillColor="#E2F8FF"
+        android:pathData="M30,48 L78,48 L78,52 L30,52 Z"/>
+    <path
+        android:fillColor="#E2F8FF"
+        android:pathData="M16,64 L92,64 L92,68 L16,68 Z"/>
 </vector>

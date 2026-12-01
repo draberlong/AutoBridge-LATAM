@@ -79,6 +79,7 @@ class MainActivity : ComponentActivity() {
                     Screen.HOME -> HomeScreen(
                         onOpenSettings = { screen = Screen.SETTINGS },
                         onOpenNearby = { openNearby(Screen.HOME) },
+                        onOpenAbout = { screen = Screen.ABOUT },
                         showSupportBanner = supportBanner,
                         onOpenSupport = { supportPopup = true },
                     )

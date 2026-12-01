@@ -1,4 +1,4 @@
-# Revisión de seguridad — AA-Bridge
+# Revisión de seguridad — AutoBridge LATAM
 
 ## Resumen ejecutivo
 

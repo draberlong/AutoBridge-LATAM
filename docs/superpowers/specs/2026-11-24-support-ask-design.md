@@ -1,5 +1,7 @@
 # Support ask ("buy me a coffee") design
 
+> Historical upstream design; payment details and QR instructions are obsolete for AutoBridge LATAM. See the app's About screen for current support options.
+
 ## Why
 
 AA Bridge passed 9,600 downloads in its first two weeks, far more than Ali expected. Most users came from Egyptian Facebook car groups. Ali wants people the app helped to be able to support him, through InstaPay (Egypt) and PayPal (outside Egypt).
@@ -145,7 +147,7 @@ All ask copy is Arabic, whatever language the phone is set to. Many Egyptians ru
 
 ### Links and QR codes
 
-The InstaPay link (Ali has it) and the PayPal link (Ali will create it) are constants in the code, like the About screen's URLs. The car page shows one card, picked the same way as the phone button. In Egypt it is InstaPay's own QR card for `alimorgangranite@instapay`, exported from the InstaPay app: InstaPay's logo, the handle, and InstaPay's signed link `https://ipn.eg/C/Q/alimorgangranite/instapay?ISIGN=…`. Elsewhere it is a white card with PayPal's logo, a QR code for the PayPal link and `paypal.me/alimorgaan`. On a portrait car screen the card goes under the text. The phone pop-up shows none, because a phone can't scan its own screen.
+The original design used region-specific payment cards and QR codes. These are no longer used in AutoBridge LATAM.
 
 ## Releases
 
@@ -160,7 +162,4 @@ Attach the APK twice to each GitHub release: as `AA-Bridge-<version>.apk`, so a 
 
 ## Links
 
-- InstaPay: `https://ipn.eg/S/alimorgangranite/instapay/0efSwz`
-- PayPal: `https://paypal.me/alimorgaan`
-
-The PayPal QR code is generated from its https link. InstaPay uses its own exported card: its signed link was decoded and opens from any phone's camera. If Ali regenerates the card in InstaPay, replace `instapay_card.webp`.
+The original payment links have been removed from this historical document.

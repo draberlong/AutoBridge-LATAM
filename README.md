@@ -1,94 +1,141 @@
 <p align="center">
-  <a href="#download"><img src="docs/social-preview.jpg" alt="AA Bridge: Android Auto on CarbitLink and QDLink car screens. Reported working on Geely, Chery, Changan, BAIC and Livan." width="100%" /></a>
+  <a href="#descarga"><img src="docs/social-preview.jpg" alt="AutoBridge LATAM: Android Auto en pantallas CarbitLink y QDLink para autos en México y Latinoamérica." width="100%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/alimorgaan/AA-Bridge/releases/latest"><img src="https://img.shields.io/github/downloads/alimorgaan/AA-Bridge/total?label=downloads&color=0F766E" alt="Downloads" /></a>
-  <a href="https://github.com/alimorgaan/AA-Bridge/stargazers"><img src="https://img.shields.io/github/stars/alimorgaan/AA-Bridge?style=flat&color=0F766E" alt="Stars" /></a>
+  <a href="https://github.com/draberlong/AutoBridge-LATAM/releases/latest"><img src="https://img.shields.io/github/downloads/draberlong/AutoBridge-LATAM/total?label=descargas&color=0F766E" alt="Descargas" /></a>
+  <a href="https://github.com/draberlong/AutoBridge-LATAM/stargazers"><img src="https://img.shields.io/github/stars/draberlong/AutoBridge-LATAM?style=flat&color=0F766E" alt="Estrellas" /></a>
 </p>
 
-AA Bridge brings Android Auto to cars whose screen only supports CarbitLink (also called EasyConnection) or QDLink phone mirroring.
+# AutoBridge LATAM
 
-The app runs on your phone. It starts a local Android Auto session and sends it to the car, over a USB cable or wirelessly over Wi-Fi Direct. Touches on the car screen go back to Android Auto.
+**AutoBridge LATAM** lleva **Android Auto** a vehículos de México y Latinoamérica cuya pantalla solo soporta mirroring por **CarbitLink** (también llamado EasyConnection) o **QDLink**.
 
-## Download
+La app corre en tu teléfono: inicia una sesión local de Android Auto y la proyecta a la pantalla del auto por cable USB o de forma inalámbrica vía Wi-Fi Direct. Los toques en la pantalla del coche regresan directo a Android Auto.
 
-Download [AA-Bridge.apk](https://github.com/alimorgaan/AA-Bridge/releases/latest/download/AA-Bridge.apk), the latest release. Android asks once to allow installs from your browser or chat app. The app checks for updates by itself.
+### Novedades de la edición LATAM
+- **Interfaz 100% en español** (incluyendo menú Avanzado y diagnósticos).
+- **Perfiles para autos LATAM** y selector de **Resolución (1080p) y DPI** para ajustar la nitidez en pantallas panorámicas de 10" a 12".
+- **Auto-inicio por Bluetooth** y detección de protocolo de conexión.
+- **Seguridad reforzada:** validación TLS *fail-closed*, puente restringido estrictamente a `127.0.0.1` (loopback) y logs de diagnóstico sanitizados en versiones release.
 
-If AA Bridge works in your car, star this repo. It helps other owners find it.
+---
 
-## Screenshots
+## Descarga
+
+Descarga la última versión firmada desde la sección de **[Releases](https://github.com/draberlong/AutoBridge-LATAM/releases/latest)**. Android te pedirá una sola vez permiso para instalar apps desde tu navegador o gestor de archivos.
+
+Si **AutoBridge LATAM** funcionó en tu coche, dale una estrella (⭐) a este repositorio para ayudar a otros conductores a encontrarlo.
+
+---
+
+## Capturas de pantalla
 
 <p align="center">
-  <img src="docs/screenshots/android-auto-starting.webp" alt="Android Auto starting on the screen of a 2026 Geely Emgrand" width="480" />
+  <img src="docs/screenshots/android-auto-starting.webp" alt="Android Auto iniciando en la pantalla de un Geely Emgrand 2026" width="480" />
 </p>
-<p align="center"><sub>2026 Geely Emgrand (head unit EC-KY-4350).</sub></p>
+<p align="center"><sub>Geely Emgrand 2026 (pantalla panorámica).</sub></p>
 <p align="center">
-  <img src="docs/screenshots/home-searching.png" alt="AA Bridge looking for the car" height="280" />
-  <img src="docs/screenshots/home-connected.jpg" alt="AA Bridge connected, with Android Auto on the car screen" height="280" />
+  <img src="docs/screenshots/home-searching.png" alt="AutoBridge LATAM buscando el vehículo" height="280" />
+  <img src="docs/screenshots/home-connected.jpg" alt="AutoBridge LATAM conectado con Android Auto en pantalla" height="280" />
 </p>
 
-## Will it work in my car?
+---
 
-- **Tested:** 2026 Geely Emgrand (Egypt, head unit EC-KY-4350), over cable and wireless. One other CarbitLink head unit over cable. A 2026 Geely Emgrand with QDLink over cable.
-- **Reported working by owners:** Geely Atlas Pro 2023 (CarbitLink, cable), Livan X3 Pro (CarbitLink), Chery Tiggo 8 (QDLink), BAIC BJ30 and Changan CS35 Plus.
-- **Likely to work:** cars from Geely, Chery, Jetour, BAIC, JAC, GAC and Proton whose screen has CarbitLink, EasyConnection or a "phone link" app. This list comes from adapter listings and owner guides, not from our own tests.
-- **Tried it in your car?** Open an [issue](../../issues) with the car model and year, the name of the phone-link app on the car screen, cable or wireless, and whether it worked.
+## ¿Funcionará en mi auto?
 
-## What you need
+- **Probado en campo:** Geely Emgrand 2026 (México, QDLink por cable USB y audio Bluetooth automático) y Geely Emgrand 2026 (CarbitLink por cable e inalámbrico).
+- **Reportado funcionando por usuarios:** Geely Atlas Pro 2023 (CarbitLink, cable), Livan X3 Pro (CarbitLink), Chery/Chirey Tiggo 8 (QDLink), BAIC BJ30 y Changan CS35 Plus.
+- **Alta probabilidad de compatibilidad:** vehículos Geely, Chirey/Omoda/Jaecoo, MG, JAC, Changan, Jetour, BAIC y GAC con CarbitLink, EasyConnection o QDLink.
+- **¿Lo probaste en tu auto?** Ayuda a la comunidad reportando tu modelo, año y si te funcionó en el **[Formulario oficial de compatibilidad y sugerencias](https://docs.google.com/forms/d/e/1FAIpQLSdWmVbzVbSqoZZpeGd3FrMiwDNslz9EGNW2DIE9FS5rP5KJGw/viewform)**.
 
-- An Android 10 or newer phone with Android Auto
-- A car whose screen has CarbitLink, EasyConnection or QDLink
-- A USB data cable, or Wi-Fi turned on for wireless
+---
 
-## Setup
+## Requisitos
 
-Video guide in Egyptian Arabic: [Facebook](https://www.facebook.com/AliM.morgaan/videos/opensource-carbitlink-androidauto/1194070902984423/) or [Instagram](https://www.instagram.com/reel/DfsoA1Px5fV/).
+- Celular con **Android 10 o superior** y Android Auto instalado.
+- Auto con pantalla compatible con **CarbitLink**, **EasyConnection** o **QDLink**.
+- Cable USB de datos (o Wi-Fi encendido para autos compatibles con conexión inalámbrica).
 
-The app walks you through this the first time:
+---
 
-1. Allow notifications, location and the microphone.
-2. Turn on Android Auto developer mode: open Android Auto settings and tap Version 10 times.
-3. Start Android Auto's server: tap ⋮, then Start head unit server.
-4. Connect to your car:
-   - **Cable:** plug the phone into the car's USB port, then choose AA Bridge and Always.
-   - **Wireless:** tap Connect without a cable, then tap your car. Keep the car screen on the phone-link page.
+## Configuración inicial (una sola vez)
 
-## Every drive
+La app te guía paso a paso la primera vez que la abres:
 
-- **Cable:** plug in. Android Auto opens on the car screen by itself.
-- **Wireless:** open AA Bridge. It finds your car and connects. You can close the app after that.
+1. Otorga permisos de **notificaciones, ubicación y micrófono**.
+2. Activa el **Modo desarrollador en Android Auto**: entra a los ajustes de Android Auto en tu celular y toca **Versión 10 veces**.
+3. Inicia el servidor: toca el menú de tres puntos (`⋮`) arriba a la derecha y elige **Iniciar servidor del head unit**.
+4. Conéctate a tu coche:
+   - **Por cable:** conecta el teléfono al puerto USB de datos del auto, elige **AutoBridge LATAM** y toca **Siempre**.
+   - **Sin cable:** toca *Conectar sin cable* y selecciona tu auto (mantén abierta la pantalla de *phone-link* en el coche).
 
-Plugging in the cable while connected wirelessly switches over without restarting Android Auto. Music, navigation voice and calls play through the phone's Bluetooth to the car, so keep the phone paired with the car.
+---
 
-## If something goes wrong
+## En cada viaje
 
-- **"Android Auto needs a tap":** Android Auto's server stops when the phone restarts. Tap the notification, then ⋮ and Start head unit server.
-- **Stuck on "Starting…":** go to Settings → Apps → Android Auto → Force stop, then start the server again.
-- **The QDLink app opens instead:** go to Settings → Apps → QDLink → Open by default, clear it, then plug in again and choose AA Bridge.
-- **Can't find your car:** make sure the car screen is on and showing the phone-link page, Wi-Fi is on, and the phone is close by.
+- **Por cable:** solo conecta el USB; Android Auto abrirá automáticamente en la pantalla del coche.
+- **Sin cable:** abre AutoBridge LATAM; al detectar tu coche y conectar, puedes minimizar la app.
 
-## Known limits
+La música, indicaciones de voz y llamadas salen por el **Bluetooth** del teléfono hacia el auto, así que mantén tu celular vinculado al coche.
 
-- Android Auto's developer mode is not an official feature, so an Android Auto update can break it.
-- QDLink cars work over cable only.
+---
 
-## Building
+## Consideraciones importantes de uso (leído obligatorio)
 
-Needs JDK 17 and the Android SDK.
+### 1. Si no se escucha el audio por Bluetooth
+Al conectar Android Auto, algunos estéreos dejan en pausa o silenciada la fuente Bluetooth del auto:
+- Entra a la pantalla nativa de **Música (Bluetooth)** del estéreo de tu coche y dale **Reproducir (Play)** la primera vez.
+- **Nota:** Deberás repetir este paso cada vez que arranques desde cero el **servidor del head unit** de Android Auto para que el coche enlace el canal de audio correctamente.
+
+### 2. Micrófono y botón físico de voz en el volante
+- Los botones del volante para **cambiar de canción y subir/bajar volumen** funcionan normalmente.
+- El **botón físico de asistente de voz del volante** suele estar bloqueado por el sistema nativo del auto y no se reenvía a través de QDLink.
+- **Solución:** Usa el comando manos libres **«Hey Google»** o toca el ícono del micrófono en la pantalla de Android Auto. Asegúrate de tener activada la detección de *«Hey Google»* en los ajustes de Android Auto y el permiso de micrófono concedido a **AutoBridge LATAM**.
+
+### 3. Pantalla muy grande o poco nítida (Resolución y DPI)
+- Si los íconos y el mapa se ven demasiado grandes (común en pantallas de 12" como el Geely Emgrand), entra a **Ajustes → Resolución y DPI**, selecciona **1080p** y ajusta a **160 DPI** (o un valor menor si prefieres todo más compacto).
+- **Importante:** Después de cambiar la resolución o el DPI, **desconecta y vuelve a conectar el cable USB** para que Android Auto aplique el nuevo escalado.
+
+---
+
+## Solución de problemas
+
+- **«Android Auto necesita un toque»:** el servidor del *head unit* se detiene al reiniciar el celular. Toca la notificación, luego `⋮` y **Iniciar servidor del head unit**.
+- **Se queda trabado en «Iniciando…»:** ve a *Ajustes → Aplicaciones → Android Auto → Forzar detención* y vuelve a iniciar el servidor.
+- **Se abre la app original de QDLink en vez de AutoBridge:** ve a *Ajustes → Aplicaciones → QDLink → Abrir de forma predeterminada*, borra los valores predeterminados, vuelve a conectar el USB y elige **AutoBridge LATAM → Siempre**.
+- **No encuentra tu coche (inalámbrico):** confirma que la pantalla del auto esté abierta en la sección de *phone-link* y que el Wi-Fi del celular esté encendido.
+# Seguridad y privacidad (Endurecimiento LATAM)
+
+Antes de distribuir esta edición se realizó una auditoría de seguridad sobre el código base y se corrigieron dos riesgos importantes:
+
+| Hallazgo original | Por qué era un riesgo | Cómo se resolvió en AutoBridge LATAM |
+|---|---|---|
+| **Validación TLS permisiva** (`AaIdentity.kt`) | Aceptaba certificados sin verificar en el handshake de Android Auto, abriendo la puerta a suplantación (*man-in-the-middle*) en red local. | Se implementó validación **fail-closed** anclada a la CA de Android Auto y se restringió el puente estrictamente a `127.0.0.1` (*loopback*). |
+| **Volcado de bytes crudos en logs** (`DiagnosticLogger.kt`) | Guardaba payloads completos de la sesión en hexadecimal/ASCII y permitía exportarlos, pudiendo exponer datos sensibles. | Se desactivó el volcado de payloads en compilaciones `release`; ahora solo se registran metadatos seguros (estados, errores y eventos) y la exportación requiere acción explícita en modo `debug`. |
+
+---
+
+## Limitaciones conocidas
+
+- El modo desarrollador de Android Auto no es una función oficial para usuarios finales, por lo que una actualización de Google podría requerir ajustes futuros.
+- Los autos con **QDLink** funcionan únicamente por cable USB.
+
+---
+
+## Apoyo voluntario
+
+**AutoBridge LATAM** es software libre y gratuito. Si te ahorró comprar un adaptador externo o te ha sido útil, puedes apoyar el mantenimiento del proyecto:
+
+- **Ko-fi / PayPal (LATAM e internacional):** https://ko-fi.com/freddqr
+- **Mercado Pago (México):** https://mpago.la/1sTFcsQ
+- **Transferencia SPEI (México):** Banco **BBVA** · Titular: **Freddy Quintos** · CLABE: `012840015115903219`
+
+---
+
+## Compilación desde código fuente
+
+Requiere **JDK 17** y el **Android SDK**.
 
 ```bash
 ./gradlew assembleDebug
-```
-
-Release builds are signed only when `keystore.properties` (storeFile, storePassword, keyAlias, keyPassword) is in the project root. It is gitignored.
-
-## Credits
-
-Based on [CarAALink](https://github.com/JObersi10/CarAALink) by JObersi10. The Android Auto head unit certificate comes from aasdk, see [PROVENANCE.md](app/src/main/assets/aa/PROVENANCE.md).
-
-## License
-
-GPL-3.0, see [LICENSE](LICENSE).
-
-Android Auto is a trademark of Google LLC. AA Bridge is not affiliated with Google or the makers of CarbitLink or QDLink.

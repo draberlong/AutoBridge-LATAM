@@ -78,6 +78,12 @@ fun SettingsScreen(onBack: () -> Unit, onHelp: () -> Unit, onAbout: () -> Unit, 
     SubScreen(stringResource(R.string.settings), onBack) {
         WirelessCarRow()
         DashGroup {
+            SettingsRow(painterResource(R.drawable.ic_car), "Perfil del auto", "Geely Emgrand • Chirey/Omoda • MG/JAC/Changan") {
+                context.startActivity(Intent(context, SettingsActivity::class.java))
+            }
+            SettingsRow(painterResource(R.drawable.ic_tune), "Resolución y DPI", "720p • 1080p • panorámica • 120–240 DPI") {
+                context.startActivity(Intent(context, SettingsActivity::class.java))
+            }
             SettingsRow(rememberVectorPainter(Icons.Rounded.Refresh), stringResource(R.string.settings_updates)) {
                 UpdateChecker.checkNow(context, manual = true)
             }

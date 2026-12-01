@@ -10,6 +10,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import dev.caraalink.connection.ConnectionSnapshot
 import dev.caraalink.connection.ConnectionStateHolder
+import dev.caraalink.connection.ConnectionPhase
 
 /**
  * Live view of [ConnectionStateHolder] — phase, accessory identity, byte
@@ -38,7 +39,7 @@ class ConnectionDiagnosticsActivity : Activity() {
             setPadding(pad, pad, pad, pad)
             setBackgroundColor(Color.parseColor("#0E1116"))
             addView(TextView(this@ConnectionDiagnosticsActivity).apply {
-                text = "Connection diagnostics"
+                text = "Diagnóstico de conexión"
                 setTextColor(Color.parseColor("#F2F5F7"))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
                 setPadding(0, 0, 0, dp(20))
@@ -64,12 +65,20 @@ class ConnectionDiagnosticsActivity : Activity() {
 
     private fun render(snapshot: ConnectionSnapshot) {
         statusView.text = buildString {
-            appendLine("Phase: ${snapshot.phase}")
-            appendLine("Accessory: ${snapshot.accessoryManufacturer ?: "-"} / ${snapshot.accessoryModel ?: "-"}")
-            appendLine("Bytes read: ${snapshot.bytesRead}")
-            appendLine("Bytes written: ${snapshot.bytesWritten}")
-            appendLine("Reconnect attempts: ${snapshot.reconnectAttempts}")
-            appendLine("Last error: ${snapshot.lastError ?: "-"}")
+            val phase = when (snapshot.phase) {
+                ConnectionPhase.DISCONNECTED -> "Desconectado"
+                ConnectionPhase.ATTACHED -> "Conectado"
+                ConnectionPhase.SNIFFING -> "Analizando"
+                ConnectionPhase.STREAMING -> "Transmitiendo"
+                ConnectionPhase.RECONNECTING -> "Reconectando"
+                ConnectionPhase.ERROR -> "Error"
+            }
+            appendLine("Fase: $phase")
+            appendLine("Accesorio: ${snapshot.accessoryManufacturer ?: "-"} / ${snapshot.accessoryModel ?: "-"}")
+            appendLine("Bytes leídos: ${snapshot.bytesRead}")
+            appendLine("Bytes enviados: ${snapshot.bytesWritten}")
+            appendLine("Intentos de reconexión: ${snapshot.reconnectAttempts}")
+            appendLine("Último error: ${snapshot.lastError ?: "-"}")
         }
     }
 }

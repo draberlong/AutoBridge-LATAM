@@ -28,8 +28,8 @@ import java.net.URL
  */
 object UpdateChecker {
 
-    private const val OWNER = "alimorgaan"
-    private const val REPO = "AA-Bridge"
+    private const val OWNER = "draberlong"
+    private const val REPO = "AutoBridge-LATAM"
     private const val CHANNEL_ID = "app_updates"
     private const val NOTIFICATION_ID = 4
 
@@ -52,9 +52,9 @@ object UpdateChecker {
             logger(context).log("update check: ${result.exceptionOrNull() ?: outcome ?: "up to date"}")
             android.os.Handler(android.os.Looper.getMainLooper()).post {
                 when {
-                    result.isFailure -> if (manual) toast(context, "Update check failed: ${result.exceptionOrNull()?.message}")
+                    result.isFailure -> if (manual) toast(context, "La comprobación de actualizaciones falló: ${result.exceptionOrNull()?.message}")
                     outcome != null -> promptUpdate(context, outcome)
-                    manual -> toast(context, "Already on the latest release")
+                    manual -> toast(context, "Ya tienes la última versión disponible")
                 }
             }
         }, "UpdateChecker").start()
@@ -69,9 +69,15 @@ object UpdateChecker {
     private fun checkLatestRelease(): UpdateInfo? {
         val body = get("https://api.github.com/repos/$OWNER/$REPO/releases/latest") ?: return null
         val json = JSONObject(body)
-        val tag = json.getString("tag_name").removePrefix("v")
+        val htmlUrl = json.optString("html_url", "")
+        val tagValue = json.optString("tag_name", "")
+        val tag = tagValue.removePrefix("v")
+        if (tag.isBlank()) return null
+        if (htmlUrl.contains("github.com/alimorgaan/AA-Bridge", ignoreCase = true) || tagValue.equals("v1.3.0", ignoreCase = true)) {
+            return null
+        }
         if (tag == BuildConfig.VERSION_NAME) return null
-        return UpdateInfo("Update available: v$tag", json.getString("html_url"), apkAssetUrl(json))
+        return UpdateInfo("Actualización disponible: v$tag", htmlUrl, apkAssetUrl(json))
     }
 
     /** First `.apk` asset's direct download URL, or null if the release has none attached. */
@@ -113,18 +119,18 @@ object UpdateChecker {
      * (e.g. they dismissed it, or the screen was off during the auto-check).
      */
     private fun promptUpdate(context: Context, info: UpdateInfo) {
-        notify(context, info)
+        notify(context)
         val activity = context as? android.app.Activity ?: return
         if (activity.isFinishing || activity.isDestroyed) return
         AlertDialog.Builder(activity)
-            .setTitle(info.title)
+            .setTitle("Actualización disponible")
             .setMessage(
-                if (info.apkUrl != null) "Download and install now?" else "No APK attached to this release -- opening its GitHub page instead.",
+                if (info.apkUrl != null) "Hay una nueva versión de AutoBridge LATAM disponible. ¿Deseas descargarla e instalarla ahora?" else "Hay una nueva versión de AutoBridge LATAM disponible. Se abrirá la página de GitHub.",
             )
-            .setPositiveButton("Download") { _, _ ->
+            .setPositiveButton("Descargar") { _, _ ->
                 if (info.apkUrl != null) downloadAndInstall(context, info.apkUrl, info.title) else openPage(context, info.htmlUrl)
             }
-            .setNegativeButton("Later", null)
+            .setNegativeButton("Más tarde", null)
             .show()
     }
 
@@ -146,7 +152,7 @@ object UpdateChecker {
         dest.delete()
         val request = DownloadManager.Request(Uri.parse(apkUrl))
             .setTitle(title)
-            .setDescription("Downloading AA Bridge update")
+            .setDescription("Descargando actualización de AutoBridge LATAM")
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             .setDestinationUri(Uri.fromFile(dest))
         val manager = context.getSystemService(DownloadManager::class.java)
@@ -156,7 +162,7 @@ object UpdateChecker {
                 if (intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1) != id) return
                 context.unregisterReceiver(this)
                 if (!dest.exists()) {
-                    toast(context, "Update download failed")
+                    toast(context, "La descarga de la actualización falló")
                     return
                 }
                 val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", dest)
@@ -177,7 +183,7 @@ object UpdateChecker {
         logger(context).log("downloading update APK from $apkUrl")
     }
 
-    private fun notify(context: Context, info: UpdateInfo) {
+    private fun notify(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(
@@ -191,9 +197,9 @@ object UpdateChecker {
         val pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(dev.caraalink.R.drawable.ic_stat_bridge)
-            .setContentTitle(info.title)
+            .setContentTitle("Actualización disponible")
             .setSubText(context.getString(dev.caraalink.R.string.made_by))
-            .setContentText("Tap to download and install")
+            .setContentText("Toca para descargar e instalar")
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .build()

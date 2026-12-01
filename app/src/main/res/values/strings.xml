@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">AA-Bridge</string>
+    <string name="app_name" translatable="false">AutoBridge LATAM</string>
 
     <string name="car_waiting_title">Inicia Android Auto en tu teléfono</string>
     <string name="car_waiting_body">Abre Android Auto, toca ⋮ y luego Iniciar servidor del head unit.</string>
@@ -31,7 +31,7 @@
     <string name="home_choose_car">Elegir otro coche</string>
     <string name="home_found_nearby">Se encontró %1$s cerca</string>
     <string name="home_wifi_off_title">Activa el Wi‑Fi</string>
-    <string name="home_wifi_off_body">AA-Bridge necesita Wi‑Fi para llegar a tu coche. No hace falta que te conectes a ninguna red.</string>
+    <string name="home_wifi_off_body">AutoBridge LATAM necesita Wi‑Fi para llegar a tu coche. No hace falta que te conectes a ninguna red.</string>
     <string name="home_wifi_settings">Ajustes de Wi‑Fi</string>
     <string name="home_disconnect">Desconectar</string>
     <string name="home_send_logs">Enviar registros</string>
@@ -59,14 +59,14 @@
     <string name="setup_server_title">Inicia el servidor de Android Auto</string>
     <string name="setup_server_body">Toca ⋮ y luego Iniciar servidor del head unit.</string>
     <string name="setup_car_title">Conéctate a tu coche</string>
-    <string name="setup_car_body">Conecta por cable y elige AA-Bridge y Siempre. O conecta sin cable.</string>
+    <string name="setup_car_body">Conecta por cable y elige AutoBridge LATAM y Siempre. O conecta sin cable.</string>
     <string name="nearby_title">Coches cercanos</string>
     <string name="nearby_looking">Buscando tu coche…</string>
     <string name="nearby_tap">Toca para conectar</string>
     <string name="nearby_your_car">Tu coche</string>
     <string name="nearby_hint">¿No aparece? Asegúrate de que la pantalla del coche esté encendida y mostrando la página de vinculación del teléfono.</string>
     <string name="nearby_permission_title">Permitir dispositivos cercanos</string>
-    <string name="nearby_permission_body">AA-Bridge necesita dispositivos cercanos para encontrar tu coche.</string>
+    <string name="nearby_permission_body">AutoBridge LATAM necesita dispositivos cercanos para encontrar tu coche.</string>
     <string name="settings_wireless_car">Coche inalámbrico</string>
     <string name="settings_forget">Olvidar</string>
     <string name="settings_updates">Buscar actualizaciones</string>
@@ -77,9 +77,9 @@
     <string name="help_tap_q">Android Auto necesita un toque</string>
     <string name="help_tap_a">El servidor de Android Auto se detiene cuando tu teléfono se reinicia. Toca la notificación y luego ⋮ → Iniciar servidor del head unit.</string>
     <string name="help_ask_q">Mi teléfono me pregunta qué app abrir</string>
-    <string name="help_ask_a">Elige AA-Bridge y luego Siempre. No volverá a preguntar.</string>
+    <string name="help_ask_a">Elige AutoBridge LATAM y luego Siempre. No volverá a preguntar.</string>
     <string name="help_setup_again">Volver a configurar</string>
-    <string name="made_by">Original por JObersi10</string>
+    <string name="made_by" translatable="false">Por Freddy Quintos</string>
     <string name="about_credit">Colaboración: Fredd QR</string>
     <string name="about_license">Gratis y de código abierto, GPL-3.0</string>
     <string name="about_source">Código fuente</string>
@@ -90,7 +90,7 @@
     <string name="fgs_stop">Detener</string>
     <string name="fgs_connected_wireless">Conectado sin cable a %1$s</string>
     <string name="fgs_reconnecting_wireless">Reconectando a %1$s…</string>
-    <string name="wireless_open_to_reconnect">Abre AA-Bridge para reconectar a %1$s</string>
+    <string name="wireless_open_to_reconnect">Abre AutoBridge LATAM para reconectar a %1$s</string>
     <string name="ring_ready">Listo</string>
     <string name="ring_searching">Buscando</string>
     <string name="ring_connecting">Conectando</string>
@@ -105,16 +105,20 @@
     <string name="link_cable_short">Cable</string>
 
     <string name="support_if_helped">Si esta app te ha ayudado y te ha sido útil</string>
-    <string name="support_popup_body">AA-Bridge es gratis y de código abierto. Si te ha ayudado, puedes apoyarlo con un café, una pequeña donación o cualquier importe que te resulte cómodo. No hay obligación.</string>
-    <string name="support_action">Apoyar AA-Bridge</string>
+    <string name="support_popup_body">AutoBridge LATAM es gratis y de código abierto. Si te ha ayudado, puedes apoyarlo con un café, una pequeña donación o cualquier importe que te resulte cómodo. No hay obligación.</string>
+    <string name="support_action">Apoyar AutoBridge LATAM</string>
     <string name="support_not_now">Ahora no</string>
     <string name="support_already">Ya apoyé</string>
-    <string name="support_thanks">Gracias por apoyar AA-Bridge.</string>
+    <string name="support_thanks">Gracias por apoyar AutoBridge LATAM.</string>
     <string name="support_banner">Si esta app te ha ayudado, apóyala con un café</string>
-    <string name="support_instapay">InstaPay</string>
-    <string name="support_paypal">PayPal</string>
-    <string name="support_not_in_egypt">¿No estás en España?</string>
-    <string name="support_in_egypt">¿Estás en España?</string>
+    <string name="support_coffee">Invítame un café (Ko-fi / PayPal)</string>
+    <string name="support_mercado_pago">Apoyo voluntario (Mercado Pago MX)</string>
+    <string name="support_spei">Transferencia SPEI (BBVA México)</string>
+    <string name="support_bank_details">Banco: BBVA · Titular: Freddy Quintos · CLABE: %1$s</string>
+    <string name="support_copy_clabe">Copiar CLABE</string>
+    <string name="support_clabe_copied">CLABE copiada al portapapeles</string>
+    <string name="support_link_error">No se pudo abrir el enlace</string>
     <string name="car_support_line">Apóyalo con el precio de un café</string>
+    <string name="car_support_on_phone">Abre AutoBridge LATAM en tu teléfono para ver las opciones de apoyo.</string>
     <string name="car_support_open_aa">Abrir Android Auto</string>
 </resources>

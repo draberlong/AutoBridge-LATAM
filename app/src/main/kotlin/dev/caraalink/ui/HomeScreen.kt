@@ -58,7 +58,9 @@ import dev.caraalink.connection.WirelessPhase
 import dev.caraalink.diagnostics.DiagnosticLogger
 import dev.caraalink.service.UsbLinkForegroundService
 import dev.caraalink.settings.AppSettings
+import dev.caraalink.settings.SettingsActivity
 import dev.caraalink.ui.theme.Dash
+import androidx.preference.PreferenceManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -126,7 +128,7 @@ private fun stopLink(context: Context) {
 }
 
 @Composable
-fun HomeScreen(onOpenSettings: () -> Unit, onOpenNearby: () -> Unit, showSupportBanner: Boolean, onOpenSupport: () -> Unit) {
+fun HomeScreen(onOpenSettings: () -> Unit, onOpenNearby: () -> Unit, onOpenAbout: () -> Unit, showSupportBanner: Boolean, onOpenSupport: () -> Unit) {
     val context = LocalContext.current
     val serverRunning = rememberServerRunning()
     val connection = rememberConnection()
@@ -222,10 +224,49 @@ fun HomeScreen(onOpenSettings: () -> Unit, onOpenNearby: () -> Unit, showSupport
                 Telltale(painterResource(R.drawable.ic_car), stringResource(R.string.tile_car), if (carConnected) Lamp.ON else Lamp.OFF)
             }
             Spacer(Modifier.height(16.dp))
+            QuickSettingsAccess(onOpenSettings = onOpenSettings, onOpenAbout = onOpenAbout)
+            Spacer(Modifier.height(12.dp))
             HomeActions(state, connection, onOpenNearby)
             SendLogsLink()
         }
     }
+}
+
+@Composable
+private fun QuickSettingsAccess(onOpenSettings: () -> Unit, onOpenAbout: () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(Dash.Tile)
+            .border(1.dp, Dash.TileBorder, RoundedCornerShape(18.dp))
+            .padding(14.dp),
+    ) {
+        Text("Configuración rápida", color = Dash.Text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(10.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            QuickActionChip("Perfil del auto") { onOpenSettings() }
+            QuickActionChip("Pantalla") { onOpenSettings() }
+            QuickActionChip("Acerca de") { onOpenAbout() }
+        }
+        Spacer(Modifier.height(6.dp))
+        Text("Geely Emgrand • Chirey/Omoda • MG/JAC/Changan", color = Dash.Muted, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun QuickActionChip(label: String, onClick: () -> Unit) {
+    Text(
+        label,
+        modifier = Modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(Dash.GlowTeal.copy(alpha = 0.14f))
+            .border(1.dp, Dash.Teal.copy(alpha = 0.35f), RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        color = Dash.Text,
+        style = MaterialTheme.typography.labelLarge,
+    )
 }
 
 /** The main and secondary actions; each state offers its own next step. */

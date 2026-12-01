@@ -23,11 +23,12 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import dev.caraalink.BuildConfig
 import dev.caraalink.R
+import dev.caraalink.support.SupportAsk
 
-private const val AUTHOR_URL = "https://github.com/alimorgaan"
-private const val CREDIT_URL = "https://github.com/JObersi10/CarAALink"
-private const val LICENSE_URL = "https://github.com/alimorgaan/AA-Bridge/blob/main/LICENSE"
-private const val SOURCE_URL = "https://github.com/alimorgaan/AA-Bridge"
+private const val REPORT_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdWmVbzVbSqoZZpeGd3FrMiwDNslz9EGNW2DIE9FS5rP5KJGw/viewform"
+private const val GPL_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
+private const val REPO_URL = "https://github.com/draberlong/AutoBridge-LATAM"
+private const val CREDIT_URL = "https://github.com/alimorgaan/AA-Bridge"
 
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
@@ -49,10 +50,15 @@ fun AboutScreen(onBack: () -> Unit) {
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium, color = Dash.Text)
             Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodyLarge, color = Dash.Muted)
             Spacer(Modifier.height(20.dp))
-            Link(stringResource(R.string.made_by), AUTHOR_URL)
-            Link(stringResource(R.string.about_credit), CREDIT_URL)
-            Link(stringResource(R.string.about_license), LICENSE_URL)
-            Link(stringResource(R.string.about_source), SOURCE_URL)
+            Text("Mantenido por Freddy Quintos (Cloud & DevOps Engineer, Xalapa, México)", style = MaterialTheme.typography.bodyLarge, color = Dash.Text)
+            Spacer(Modifier.height(8.dp))
+            Link("Créditos al proyecto original AA-Bridge", CREDIT_URL)
+            Link("Licencia GPL-3.0", GPL_URL)
+            Link("Repositorio de este fork", REPO_URL)
+            SupportLink(R.string.support_coffee, SupportAsk.KO_FI_URL)
+            SupportLink(R.string.support_mercado_pago, SupportAsk.MERCADO_PAGO_URL)
+            SpeiOption()
+            Link("Reportar mi auto / Sugerir mejora", REPORT_URL)
         }
     }
 }
